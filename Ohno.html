@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Security</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #050807;
+            color: #00ff66;
+            font-family: Consolas, monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 650px;
+            border: 1px solid #00ff66;
+            padding: 30px;
+            box-shadow: 0 0 25px #00ff6633;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px #00ff66;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #8affb5;
+            margin-bottom: 30px;
+        }
+
+        .terminal {
+            background: #000;
+            padding: 20px;
+            min-height: 190px;
+            border: 1px solid #155c32;
+            border-radius: 8px;
+            line-height: 1.8;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .progress {
+            width: 100%;
+            height: 12px;
+            background: #173322;
+            margin-top: 25px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .bar {
+            height: 100%;
+            width: 0%;
+            background: #00ff66;
+            transition: width 0.3s;
+        }
+
+        .percentage {
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        button {
+            display: block;
+            margin: 25px auto 0;
+            padding: 13px 25px;
+            border: 1px solid #00ff66;
+            background: transparent;
+            color: #00ff66;
+            font-family: inherit;
+            cursor: pointer;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #00ff66;
+            color: #000;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .reveal {
+            text-align: center;
+            padding: 25px 0;
+        }
+
+        .reveal h2 {
+            font-size: 35px;
+            margin-bottom: 20px;
+            color: #ffcc66;
+            text-shadow: 0 0 15px orange;
+        }
+
+        .reveal p {
+            color: white;
+            line-height: 1.8;
+        }
+
+        .emoji {
+            font-size: 65px;
+            margin-bottom: 20px;
+        }
+
+        .small {
+            color: #888;
+            text-align: center;
+            font-size: 11px;
+            margin-top: 25px;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 18px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="mainScreen">
+
+        <h1>⚠ SYSTEM SECURITY ⚠</h1>
+
+        <p class="subtitle">
+            Advanced Security Diagnostic Tool v4.0
+        </p>
+
+        <div class="terminal" id="terminal">
+            <p>> Initializing security system...</p>
+            <p>> Establishing secure connection...</p>
+            <p>> Ready to begin diagnostic.</p>
+        </div>
+
+        <div class="progress">
+            <div class="bar" id="bar"></div>
+        </div>
+
+        <p class="percentage" id="percentage">0%</p>
+
+        <button id="startButton" onclick="startScan()">
+            START SYSTEM SCAN
+        </button>
+
+        <p class="small">
+            SYSTEM DIAGNOSTICS INTERFACE
+        </p>
+
+    </div>
+
+    <div id="revealScreen" class="hidden reveal">
+
+        <div class="emoji">🤡</div>
+
+        <h2>GOTCHA!</h2>
+
+        <p>
+            Congratulations!<br><br>
+
+            You have officially wasted your time
+            scanning absolutely nothing.
+            <br><br>
+
+            YOUR FRIEND JUST PRANKED YOU! 😂
+            <br><br>
+
+            No files were accessed.<br>
+            No information was collected.<br>
+            Just a little joke!
+        </p>
+
+        <button onclick="location.reload()">
+            PRANK AGAIN
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+    let progress = 0;
+    let scanInterval;
+
+    const messages = [
+        "> Scanning system...",
+        "> Checking security protocols...",
+        "> Analyzing fictional data...",
+        "> Detecting suspicious activity...",
+        "> ERROR: Too much silliness detected.",
+        "> Preparing final report...",
+        "> System scan completed!"
+    ];
+
+    function startScan() {
+
+        const button = document.getElementById("startButton");
+        const terminal = document.getElementById("terminal");
+        const bar = document.getElementById("bar");
+        const percentage = document.getElementById("percentage");
+
+        button.disabled = true;
+        button.textContent = "SCANNING...";
+        button.style.opacity = "0.5";
+
+        let messageIndex = 0;
+
+        scanInterval = setInterval(() => {
+
+            progress += Math.floor(Math.random() * 9) + 5;
+
+            if (progress > 100) {
+                progress = 100;
+            }
+
+            bar.style.width = progress + "%";
+            percentage.textContent = progress + "%";
+
+            if (messageIndex < messages.length) {
+
+                const line = document.createElement("p");
+
+                line.textContent = messages[messageIndex];
+
+                terminal.appendChild(line);
+
+                messageIndex++;
+            }
+
+            if (progress >= 100) {
+
+                clearInterval(scanInterval);
+
+                setTimeout(() => {
+
+                    document.getElementById("mainScreen")
+                        .classList.add("hidden");
+
+                    document.getElementById("revealScreen")
+                        .classList.remove("hidden");
+
+                }, 1200);
+
+            }
+
+        }, 900);
+    }
+
+</script>
+
+</body>
+</html>
